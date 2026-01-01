@@ -8,13 +8,13 @@ export class CdkTrialStack extends cdk.Stack {
     super(scope, id, props);
 
     const myFunction = new lambda.Function(this, "HelloWorldFunction", {
-      runtime: lambda.Runtime.NODEJS_24_X, // Provide any supported Node.js runtime
+      runtime: lambda.Runtime.NODEJS_20_X, // Provide any supported Node.js runtime
       handler: "index.handler",
       code: lambda.Code.fromInline(`
         exports.handler = async function(event) {
           return {
             statusCode: 200,
-            body: JSON.stringify('Hello World!'),
+            body: JSON.stringify('Hello CDK!'),
           };
         };
       `),
